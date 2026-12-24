@@ -1,0 +1,133 @@
+#include<iostream>
+#define size 5
+using namespace std;
+template<class type>
+class stack{
+        int TOP;
+        type stk[size];
+        public:
+                stack()
+                {
+                        TOP=-1;
+                }
+                void push(){
+                        if(TOP>=size-1)
+                        {
+                                cout<<"Stack is overflow "<<endl;
+                                return ;
+                        }
+                        //cout <<"Enter "<<typeid(stk[TOP]).name()<<" to push" <<endl;
+                        cout <<"Enter to push :" <<endl;
+                        cin>>stk[++TOP];
+                }
+                void pop(){
+                        if(TOP<=-1){
+                                cout<<"stack is underflow"<<endl;
+                                return ;
+                        }
+                        cout<<"Deleted :"<<stk[TOP--] << endl;
+                }
+                void display()
+                {
+                        if(TOP<=-1){
+                                cout << "stack is empty" <<endl;
+                                return ;
+                        }
+                        for(int i=0;i<=TOP;i++)
+                                cout << stk[i] <<" ";
+                        cout<<endl;
+                }
+                void clear()
+                {
+                        TOP=-1;
+                        cout<<"New stack created successfully!"<<endl;
+                }
+};
+void submenu()
+{
+    cout << "\033[34m1.Push\n"<< "2.Pop\n"<< "3.Display Stack\n"<< "4.Main menu\n"<< "Enter your choice:\033[0m" << endl;
+}
+template<class T>
+void handleStack(stack<T> &s, bool &opened)
+{
+    int c, ch;
+    if(opened == true)
+    {
+        cout << "1. Continue with old stack\n";
+        cout << "2. Create new stack\n";
+        cout << "Enter your choice: ";
+        cin >> ch;
+
+        if(ch == 2)
+            s.clear();
+
+        else if(ch != 1)
+        {
+            cout << "Invalid choice!" << endl;
+            return;
+        }
+    }
+
+    opened = true;
+    submenu();
+    cin >> c;
+    switch(c)
+    {
+        case 1: s.push(); break;
+        case 2: s.pop(); break;
+        case 3: s.display(); break;
+        case 4: return;
+        default: cout << "Invalid choice!" << endl;
+    }
+}
+bool i_open = false;
+bool c_open = false;
+bool f_open = false;
+bool d_open = false;
+bool s_open = false;
+stack<int> i1;
+stack<char> c1;
+stack<float> f1;
+stack<double> d1;
+stack<string> s1;
+
+int main()
+{
+        int op;
+                cout<<"--------STACK APPLICATION--------"<<endl;
+        while(1)
+        {
+                cout<<"\033[35m 1.Integer stack\n"<<" 2.Character stack\n"<<" 3.FLoat stack\n"<<" 4.Double stack\n"<<" 5.String stack\n"<<" 6.Exit\033[0m\n"<<" Enter your choice: "<<endl;
+                cin>>op;
+                switch(op)
+                {
+                        case 1:
+                                handleStack(i1, i_open);
+                                break;
+
+                        case 2:
+                                handleStack(c1, c_open);
+                                break;
+
+                        case 3:
+                                handleStack(f1, f_open);
+                                break;
+
+                        case 4:
+                                handleStack(d1, d_open);
+                                break;
+
+                        case 5:
+                                handleStack(s1, s_open);
+                                break;
+
+                        case 6:
+                                cout << "Exiting application..." << endl;
+                                return 0;
+
+                        default:
+                                cout << "Invalid choice!" << endl;
+                }
+        }
+}
+~

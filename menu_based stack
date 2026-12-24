@@ -16,7 +16,6 @@ class stack{
                                 cout<<"Stack is overflow "<<endl;
                                 return ;
                         }
-                        //cout <<"Enter "<<typeid(stk[TOP]).name()<<" to push" <<endl;
                         cout <<"Enter to push :" <<endl;
                         cin>>stk[++TOP];
                 }
@@ -130,4 +129,5 @@ int main()
                 }
         }
 }
-~
+
+
